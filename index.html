@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+
+  
+  <title>Frontend Mentor | Bento grid</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+    .attribution { font-size: 11px; text-align: center; }
+    .attribution a { color: hsl(228, 45%, 44%); }
+    body {
+      height: 100vh;
+      font-size: 18px;
+      font-family: "DM Sans", "Libre Baskerville";
+      /* font-optical-sizing: auto; */
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    @media (min-width: 1000px){
+      .grid-container {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(10, 1fr);
+      gap: 1rem;
+      max-width: 70vw;
+      margin: 5vh 15vw;
+      height: 90vh;
+      background-color: rgb(240, 232, 232);
+    }
+    .box {
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1rem 1rem;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .social {
+      background-color: hsl(256, 67%, 59%);
+      order: 1;
+      grid-area: 1/2/5/4;
+      gap: 2px;
+    }
+    .social .stars {
+      width: 10vw;
+      height: 2rem;
+      margin-top: 1rem;
+      margin-bottom: -0.5rem;
+      
+    }
+    .social span {
+      color: hsl(39, 100%, 71%);
+    }
+    #fst {
+      color: hsl(0, 0%, 100%);
+      font-style: italic;
+    }
+    .social > p {
+      font-size: 2.9vw;
+      margin: 0;
+      /* text-align: center; */
+      /* align-self: center; */
+      text-align: center;
+      width: 20vw;
+      color: hsl(0, 0%, 100%);
+      line-height: 3rem;
+    }
+    .social .ssmall {
+      font-size: 15px;
+      font-weight: 300;
+      width: 20vw;
+      letter-spacing: 1px;
+      color: hsl(0, 0%, 100%);
+      /* margin: 0; */
+    }
+    .manage {
+      background-color: hsl(0, 0%, 100%);
+      order: 4;
+      grid-area: 5/2/8/3;
+      overflow: hidden; 
+    }
+    .manage .para {
+      font-size: 1.8rem;
+      margin: 0;
+      width: 11vw;
+      line-height: 1.8rem;
+      position: relative;
+      left: -11%;
+    }
+    .manage .img {
+      width: 21vw;
+      height: 35%;
+      align-self: flex-start;
+      /* margin: 0; */
+    }
+    .maintain {
+      background-color: hsl(39, 100%, 71%);
+      order: 5;
+      grid-area: 5/3/8/4;  
+      overflow: hidden;
+    }
+
+     .maintain .para {
+      font-size: 1.8rem;
+      margin: 0;
+      width: 10vw;
+      line-height: 1.8rem;
+      position: relative;
+      left: -15%;
+      bottom: -20%;
+    }
+    .maintain .img {
+      width: 14vw;
+      height: 80%;
+      position: relative;
+      top: 20%;
+      /* align-self: flex-start; */
+      /* margin: 0; */
+    }
+
+    .schedule {
+      background-color: hsl(254, 88%, 90%);
+      order: 2;
+      grid-area: 1/4/8/4;
+      overflow: hidden;
+    }
+    .schedule #shed {
+      font-size: 1.5rem;
+      width: 11vw;
+      line-height: 1.5rem;
+      margin: 0;
+      position: relative;
+      left: 8%;
+      font-weight: 500;
+      letter-spacing: 1px;
+    }
+    #chart1 {
+      width: 20vw;
+      /* margin-right: -75%; */
+      position: relative;
+      left: 40%;
+      height: 60% ;
+    }
+    .schedule #small {
+      font-size: 0.9rem;
+      width: 10vw;
+      position: relative;
+      left: 5%;
+    }
+    .grow {
+      background-color: hsl(256, 67%, 59%);
+      order: 7;
+      grid-area: 8/3/11/5;
+      display: flex;
+      flex-direction: row;justify-content: space-evenly;
+      gap: 0px;
+    }
+    .grow .para {
+      width: 13vw;
+      color: hsl(0, 0%, 100%);
+      font-size: 2.5rem;
+      height: 50%;
+      align-self: center;
+      line-height: 2rem;
+      margin: 0;
+      
+    }
+    .grow .img {
+      width: 18vw;
+      height: 90%;
+      align-self: flex-start;
+      margin-top: 1rem;
+    }
+    .faster {
+      background-color: hsl(0, 0%, 100%);
+      order: 6;
+      grid-area: 8/2/11/3;
+      align-items: flex-start;
+    }
+    .faster .percent {
+      font-size: 4rem;
+      line-height: 2rem;
+      margin: 0;
+    }
+    .faster .para {
+      font-size: 1rem;
+      margin: 0;
+      
+    }
+    .faster .img {
+       width: 10vw;
+       margin-top: 1rem;
+      height: 30%;
+    }
+    .create {
+      background-color: hsl(31, 66%, 93%);
+      order: 0;
+      grid-row: span 5;
+      /* width: 50%; */
+      /* margin: 0px 25%; */
+    }
+    .create > p {
+      width: 90%;
+      font-size: 2.5rem;
+      line-height: 40px;
+      margin: 0;
+    }
+    .create span {
+      color: hsl(256, 67%, 59%);
+      font-style: italic;
+    }
+    .cpost {
+      width: 75%;
+      height: 6rem;
+      align-self: flex-start;
+    }
+    .write {
+      background-color: hsl(39, 100%, 71%);
+      order: 3;
+      grid-area: 6/1/11/2;
+    }
+    .write .para {
+      width: 10vw;
+      font-size: 2.1rem;
+      align-self: flex-start;
+      margin: 0;
+      /* letter-spacing: 0.1px; */
+      
+    }
+    .write .img {
+      width: 15vw;
+      height: 55%;
+      align-self: flex-start;
+      margin-top: 1rem;
+    }
+    }
+
+    @media (min-width: 375px) and (max-width:999px){
+      
+    .grid-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      max-width: 60vw;
+      margin: 5vh 20vw;
+      /* height: 90vh; */
+      background-color: rgb(240, 232, 232);
+    }
+    .box {
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1rem 1rem;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .social {
+      background-color: hsl(256, 67%, 59%);
+      order: 0;
+    }
+    .social .stars {
+      width: 20vw;
+      height: 1.5rem;
+      margin-bottom: -1rem;
+      
+    }
+    .social span {
+      color: hsl(39, 100%, 71%);
+    }
+    #fst {
+      color: hsl(0, 0%, 100%);
+      font-style: italic;
+    }
+    .social > p {
+      font-size: 6vw;
+      margin: 0;
+      /* text-align: center; */
+      /* align-self: center; */
+      text-align: center;
+      width: 35vw;
+      color: hsl(0, 0%, 100%);
+      /* line-height: rem; */
+    }
+    .social .ssmall {
+      font-size: 2vw;
+      font-weight: 300;
+      width: 30vw;
+      letter-spacing: 1px;
+      color: hsl(0, 0%, 100%);
+      /* margin: 0; */
+    }
+    .manage {
+      background-color: hsl(0, 0%, 100%);
+      order: 1;
+    }
+    .manage .para {
+      font-size: 2.5rem;
+      margin: 0;
+      width: 50vw;
+      line-height: 2.5rem;
+      /* position: relative;
+      left: -10%; */
+    }
+    .manage .img {
+      width: 50vw;
+    }
+    .maintain {
+      background-color: hsl(39, 100%, 71%);
+      order: 2;
+      /* max-height: 50vh; */
+      overflow: hidden;
+    }
+    .maintain .para {
+      font-size: 3rem;
+      margin: 0;
+      margin-top: 1rem;
+      width: 50vw;
+      line-height: 2.5rem;
+      /* position: relative; */
+      /* left: -15%; */
+      /* bottom: -20%; */
+    }
+    .maintain .img {
+      width: 30vw;
+      /* height: 60%; */
+      position: relative;
+      /* top: 20%; */
+      left: 4%;
+      bottom: -2.5rem;
+      align-self: flex-start;
+      /* margin: 0; */
+    }
+
+    .schedule {
+      background-color: hsl(254, 88%, 90%);
+      order: 3;
+    }
+    .schedule #shed {
+      font-size: 2.5rem;
+      width: 50vw;
+      line-height: 2rem;
+      /* margin: 0; */
+      /* position: relative;
+      left: 8%; */
+      font-weight: 500;
+      letter-spacing: 1px;
+    }
+    #chart1 {
+      width: 50vw;
+      /* margin-right: -75%; */
+      /* position: relative;
+      left: 40%; */
+      height: 60% ;
+    }
+    .schedule #small {
+      font-size: 1rem;
+      width: 40vw;
+      text-align: center;
+      letter-spacing: 1px;
+      /* position: relative;
+      left: 5%; */
+    }
+    .grow {
+      background-color: hsl(256, 67%, 59%);
+      order: 4;
+    }
+    .grow .para {
+      width: 40vw;
+      color: hsl(0, 0%, 100%);
+      font-size: 2.5rem;
+      height: 50%;
+      text-align: center;
+      align-self: center;
+      line-height: 2rem;
+      
+    }
+    .grow .img {
+      width: 40vw;
+      height: 90%;
+      align-self: center;
+      margin-top: 1rem;
+    }
+    .faster {
+      background-color: hsl(0, 0%, 100%);
+      order: 5;
+      align-items: flex-start;
+    }
+    .faster .percent {
+      font-size: 4rem;
+      line-height: 2rem;
+      margin: 0;
+    }
+    .faster .para {
+      font-size: 1rem;
+      margin: 0;
+      
+    }
+    .faster .img {
+       width: 20vw;
+       margin-top: 1rem;
+      height: 30%;
+    }
+    .create {
+      background-color: hsl(31, 66%, 93%);
+      order: 6
+    }
+    .create > p {
+      width: 90%;
+      font-size: 2.5rem;
+      line-height: 40px;
+      margin: 0;
+    }
+    .create span {
+      color: hsl(256, 67%, 59%);
+      font-style: italic;
+    }
+    .cpost {
+      width: 24vw;
+      height: 6rem;
+      align-self: flex-start;
+      position: relative;
+      left: 2.5vw;
+    }
+    .write {
+      background-color: hsl(39, 100%, 71%);
+      order: 7;
+      
+    }
+    .write .para {
+      width: 40vw;
+      font-size: 2.5rem;
+      align-self: flex-start;
+      margin: 0;
+      position: relative;
+      left: 2vw;
+      line-height: 40px;
+      /* letter-spacing: 0.1px; */
+      
+    }
+    .write .img {
+      width: 30vw;
+      height: 55%;
+      align-self: flex-start;
+      margin-top: 1rem;
+      position: relative;
+      left: 2vw;
+    }
+  }
+  </style>
+</head>
+<body>
+
+  <div class="grid-container">
+    <div class="social box">
+      <p>Social Media <span>10x</span> <span id="fst">Faster</span> with AI</p>
+      <img class="stars" src="./assets/images/illustration-five-stars.webp" alt="">
+      <p class="ssmall">Over 4,000 5-star reviews</p>
+    </div>
+    <div class="manage box">
+      <img src="./assets/images/illustration-multiple-platforms.webp" alt="" class="img">
+      <p class="para">Manage multiple accounts and platforms.</p>
+      
+    </div>
+    <div class="maintain box">
+      <p class="para">Maintain a consistent posting schedule.</p>
+      <img src="./assets/images/illustration-consistent-schedule.webp" alt="" class="img">
+       
+    </div>
+    <div class="schedule box">
+      <p id="shed">Schedule to social media.</p>
+      <img src="./assets/images/illustration-schedule-posts.webp" alt="" id="chart1">
+      <p id="small">Optimize post timings to publish content at the perfect time for your audience.</p>
+    </div>
+    <div class="grow box">
+      <img src="./assets/images/illustration-grow-followers.webp" alt="" class="img">
+      <p class="para">Grow followers with non-stop content.</p>
+      
+    </div>
+    <div class="faster box">
+     <p class="percent">>56%</p> 
+     <p class="para">faster audience growth</p>
+     <img src="./assets/images/illustration-audience-growth.webp" alt="" class="img">
+    </div>
+    <div class="create box">
+      <p>Create and schedule content <span>quicker.</span></p>
+      
+      <img class="cpost" src="./assets/images/illustration-create-post.webp" alt="">
+    </div>
+    <div class="write box">
+      <p class="para">Write your content using AI.</p>
+      <img src="./assets/images/illustration-ai-content.webp" alt="AI Content Illustration" class="img">
+      
+    </div>
+  </div> 
+
+  
+  <div class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
+    Coded by <a href="https://github.com/theelohimdev">TheElohimDev</a>.
+  </div>
+</body>
+</html>
